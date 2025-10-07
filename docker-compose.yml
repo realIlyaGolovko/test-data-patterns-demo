@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: conference_db
+    environment:
+      POSTGRES_USER: conf_user
+      POSTGRES_PASSWORD: conf_password
+      POSTGRES_DB: conference_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - conference-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U conf_user -d conference_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: ../../Users/Ilya/Desktop/conf/Новая папка
+    container_name: conference_app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/conference_db
+      SPRING_DATASOURCE_USERNAME: conf_user
+      SPRING_DATASOURCE_PASSWORD: conf_password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: create
+      SPRING_JPA_SHOW_SQL: "true"
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - conference-net
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  conference-net:
+    driver: bridge
