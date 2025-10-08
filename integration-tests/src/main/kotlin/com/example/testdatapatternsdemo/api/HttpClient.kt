@@ -1,13 +1,13 @@
 package com.example.testdatapatternsdemo.api
 
 import com.example.testdatapatternsdemo.dto.UserRegistrationRequest
-import com.example.testdatapatternsdemo.dto.UserRegistrationResponse
 import com.example.testdatapatternsdemo.dto.UserResponse
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import io.qameta.allure.Step
 import okhttp3.OkHttpClient
+import okhttp3.ResponseBody
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Response
 import retrofit2.Retrofit
@@ -41,7 +41,7 @@ class HttpClient(baseUrl: String) {
     private val userApi: UserApi = retrofit.create(UserApi::class.java)
 
     @Step("Регистрация пользователя {request.login}")
-    fun registerUser(request: UserRegistrationRequest): Response<UserRegistrationResponse> {
+    fun registerUser(request: UserRegistrationRequest): Response<ResponseBody> {
         return userApi.registerUser(request).execute()
     }
 
