@@ -1,6 +1,6 @@
 plugins {
     kotlin("jvm") version "1.9.25"
-    id("io.qameta.allure") version "3.0.0"
+    id("io.qameta.allure") version "2.11.2"
 }
 
 group = "com.example"
@@ -11,35 +11,28 @@ repositories {
 }
 
 dependencies {
-    // Kotlin
     implementation("org.jetbrains.kotlin:kotlin-reflect:1.9.25")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:1.9.25")
 
-    // Allure (синхронизированные версии)
-    implementation("io.qameta.allure:allure-java-commons:2.29.0")
-    testImplementation("io.qameta.allure:allure-junit5:2.29.0")
-
-    // HTTP client
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-jackson:2.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 
-    // JSON
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.17.2")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.2")
     implementation("com.fasterxml.jackson.core:jackson-annotations:2.17.2")
 
-    // Test Data
     implementation("net.datafaker:datafaker:2.0.0")
-
-    // Logging
     implementation("io.github.microutils:kotlin-logging-jvm:3.0.5")
     implementation("ch.qos.logback:logback-classic:1.4.14")
 
-    // Testing
-    testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
-    testImplementation("org.assertj:assertj-core:3.24.2")
+    implementation("org.junit.jupiter:junit-jupiter:5.10.0")
+    implementation("org.assertj:assertj-core:3.24.2")
+    implementation("io.kotest:kotest-assertions-core:5.5.5")
+
+    implementation(platform("io.qameta.allure:allure-bom:2.24.0"))
+    implementation("io.qameta.allure:allure-junit5")
 }
 
 kotlin {
@@ -50,10 +43,19 @@ kotlin {
 }
 
 allure {
-    version.set("2.29.0")
+    version.set("2.24.0")
+    adapter {
+        autoconfigure.set(true)
+        aspectjWeaver.set(true)
+        frameworks {
+            junit5 {
+                enabled.set(true)
+            }
+        }
+    }
 }
 
 tasks.withType<Test> {
     useJUnitPlatform()
-    systemProperties["allure.results.directory"] = "$buildDir/allure-results"
+    systemProperties["allure.results.directory"] = layout.buildDirectory.dir("allure-results").get().asFile.absolutePath
 }

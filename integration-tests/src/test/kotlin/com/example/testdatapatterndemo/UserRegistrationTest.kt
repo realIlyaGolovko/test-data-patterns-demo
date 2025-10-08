@@ -1,15 +1,16 @@
 package com.example.testdatapatterndemo
 
 import com.example.testdatapatternsdemo.api.HttpClient
+import com.example.testdatapatternsdemo.assert.shouldBeSuccessfullyRegistered
+import com.example.testdatapatternsdemo.assert.shouldHaveRegistrationError
 import com.example.testdatapatternsdemo.dto.UserRegistrationRequest
 import net.datafaker.Faker
-import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import java.util.*
 
 class UserRegistrationTest {
 
-    private val api = HttpClient.createDefault()
+    private val userApi = HttpClient.createDefault()
     private val faker = Faker(Locale("ru"))
 
     @Test
@@ -20,30 +21,29 @@ class UserRegistrationTest {
             email = faker.internet().emailAddress()
         )
 
-        val response = api.registerUser(request)
+        val response = userApi.registerUser(request)
 
-        assertThat(response.code()).isEqualTo(201)
-        assertThat(response.body()!!.status).isEqualTo("SUCCESS")
+        response.shouldBeSuccessfullyRegistered()
     }
 
     @Test
     fun `given duplicate login when register user then returns error`() {
-
         val firstUser = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(),
             email = faker.internet().emailAddress()
         )
-        api.registerUser(firstUser)
+        userApi.registerUser(firstUser)
+
         val secondUser = UserRegistrationRequest(
             login = firstUser.login,
             password = faker.internet().password(),
             email = faker.internet().emailAddress()
         )
 
-        val response = api.registerUser(secondUser)
+        val response = userApi.registerUser(secondUser)
 
-        assertThat(response.code()).isEqualTo(400)
+        response.shouldHaveRegistrationError("Пользователь с логином '${firstUser.login}' уже существует")
     }
 
     @Test
@@ -53,15 +53,16 @@ class UserRegistrationTest {
             password = faker.internet().password(),
             email = faker.internet().emailAddress()
         )
-        api.registerUser(firstUser)
+        userApi.registerUser(firstUser)
+
         val secondUser = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(),
             email = firstUser.email
         )
-        
-        val response = api.registerUser(secondUser)
 
-        assertThat(response.code()).isEqualTo(400)
+        val response = userApi.registerUser(secondUser)
+
+        response.shouldHaveRegistrationError("Пользователь с email '${firstUser.email}' уже существует")
     }
 }
