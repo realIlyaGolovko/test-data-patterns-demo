@@ -22,7 +22,7 @@ services:
       retries: 10
 
   app:
-    build: ../../Users/Ilya/Desktop/conf/Новая папка
+    build: ../dockerfile
     container_name: conference_app
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/conference_db

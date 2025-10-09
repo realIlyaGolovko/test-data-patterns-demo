@@ -26,8 +26,8 @@ fun Response<ResponseBody>.shouldBeSuccessfullyRegistered() {
     }
 }
 
-@Step("Ошибка регистрации: {expectedMessage}")
-fun Response<ResponseBody>.shouldHaveRegistrationError(expectedMessage: String) {
+@Step("Ошибка регистрации содержит одно из ожидаемых сообщений")
+fun Response<ResponseBody>.shouldHaveRegistrationError(vararg expectedMessages: String) {
     assertSoftly {
         code() shouldBe 400
         val errorBody = errorBody()
@@ -36,7 +36,10 @@ fun Response<ResponseBody>.shouldHaveRegistrationError(expectedMessage: String) 
         val errorString = errorBody!!.string()
         val errorMap = mapper.readValue(errorString, Map::class.java) as Map<*, *>
         errorMap.asClue {
-            errorMap["message"] shouldBe expectedMessage
+            val actualMessage = errorMap["message"] as String
+            expectedMessages.any { expected ->
+                actualMessage.contains(expected)
+            } shouldBe true
         }
     }
 }

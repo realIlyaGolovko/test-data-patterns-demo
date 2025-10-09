@@ -28,7 +28,6 @@ dependencies {
     implementation("ch.qos.logback:logback-classic:1.4.14")
 
     implementation("org.junit.jupiter:junit-jupiter:5.10.0")
-    implementation("org.assertj:assertj-core:3.24.2")
     implementation("io.kotest:kotest-assertions-core:5.5.5")
 
     implementation(platform("io.qameta.allure:allure-bom:2.24.0"))
