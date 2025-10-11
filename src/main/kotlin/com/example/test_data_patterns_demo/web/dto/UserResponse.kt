@@ -11,5 +11,5 @@ data class UserResponse(
     val login: String,
 
     @Schema(description = "Email пользователя", example = "ivan.petrov@example.com")
-    val email: String
+    val email: String,
 )
