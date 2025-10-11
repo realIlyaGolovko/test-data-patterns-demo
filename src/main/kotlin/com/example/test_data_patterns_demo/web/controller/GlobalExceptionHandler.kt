@@ -7,6 +7,7 @@ import com.example.test_data_patterns_demo.web.dto.ValidationErrorResponse
 import jakarta.servlet.http.HttpServletRequest
 import mu.KLogging
 import org.springframework.http.HttpStatus
+import org.springframework.http.converter.HttpMessageNotReadableException
 import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.ResponseStatus
@@ -61,6 +62,21 @@ class GlobalExceptionHandler {
         return ValidationErrorResponse(
             status = HttpStatus.NOT_FOUND.value(),
             message = ex.message ?: "Пользователь не найден",
+            path = request.requestURI
+        )
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException::class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    fun handleHttpMessageNotReadable(
+        ex: HttpMessageNotReadableException,
+        request: HttpServletRequest
+    ): ValidationErrorResponse {
+        logger.warn { "Некорректный JSON или отсутствуют обязательные поля: ${ex.message}, path=${request.requestURI}" }
+
+        return ValidationErrorResponse(
+            status = HttpStatus.BAD_REQUEST.value(),
+            message = "Некорректный запрос: отсутствуют или неверно указаны обязательные поля",
             path = request.requestURI
         )
     }

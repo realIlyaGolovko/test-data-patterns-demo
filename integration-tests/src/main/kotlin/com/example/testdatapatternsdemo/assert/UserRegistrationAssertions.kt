@@ -35,11 +35,19 @@ fun Response<ResponseBody>.shouldHaveRegistrationError(vararg expectedMessages: 
 
         val errorString = errorBody!!.string()
         val errorMap = mapper.readValue(errorString, Map::class.java) as Map<*, *>
-        errorMap.asClue {
-            val actualMessage = errorMap["message"] as String
-            expectedMessages.any { expected ->
-                actualMessage.contains(expected)
-            } shouldBe true
+
+        val actualMessage = errorMap["message"] as String
+
+        val foundMatch = expectedMessages.any { expected ->
+            actualMessage.contains(expected)
+        }
+
+        if (!foundMatch) {
+            throw AssertionError(
+                "Сообщение об ошибке не содержит ожидаемых подстрок.\n" +
+                        "Фактическое сообщение: '$actualMessage'\n" +
+                        "Ожидаемые подстроки: ${expectedMessages.joinToString()}"
+            )
         }
     }
 }
