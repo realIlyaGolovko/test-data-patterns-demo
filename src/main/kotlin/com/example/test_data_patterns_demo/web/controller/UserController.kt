@@ -1,10 +1,7 @@
 package com.example.test_data_patterns_demo.web.controller
 
 import com.example.test_data_patterns_demo.domain.service.UserService
-import com.example.test_data_patterns_demo.web.dto.ErrorResponse
-import com.example.test_data_patterns_demo.web.dto.UserRegistrationRequest
-import com.example.test_data_patterns_demo.web.dto.UserRegistrationResponse
-import com.example.test_data_patterns_demo.web.dto.UserResponse
+import com.example.test_data_patterns_demo.web.dto.*
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import io.swagger.v3.oas.annotations.media.Content
@@ -23,7 +20,7 @@ class UserController(private val userService: UserService) {
 
     @Operation(
         summary = "Регистрация нового пользователя",
-        description = "Создает нового пользователя в системе. Проверяет уникальность логина и email."
+        description = "Создает нового пользователя в системе. Проверяет уникальность логина, email."
     )
     @ApiResponses(
         value = [
@@ -35,12 +32,12 @@ class UserController(private val userService: UserService) {
             ApiResponse(
                 responseCode = "400",
                 description = "Ошибка валидации или пользователь уже существует",
-                content = [Content(schema = Schema(implementation = ErrorResponse::class))]
+                content = [Content(schema = Schema(implementation = ValidationErrorResponse::class))]
             ),
             ApiResponse(
                 responseCode = "500",
                 description = "Внутренняя ошибка сервера",
-                content = [Content(schema = Schema(implementation = ErrorResponse::class))]
+                content = [Content(schema = Schema(implementation = InternalServerErrorResponse::class))]
             )
         ]
     )
@@ -67,12 +64,12 @@ class UserController(private val userService: UserService) {
             ApiResponse(
                 responseCode = "404",
                 description = "Пользователь не найден",
-                content = [Content(schema = Schema(implementation = ErrorResponse::class))]
+                content = [Content(schema = Schema(implementation = ValidationErrorResponse::class))]
             ),
             ApiResponse(
                 responseCode = "500",
                 description = "Внутренняя ошибка сервера",
-                content = [Content(schema = Schema(implementation = ErrorResponse::class))]
+                content = [Content(schema = Schema(implementation = InternalServerErrorResponse::class))]
             )
         ]
     )
@@ -98,7 +95,7 @@ class UserController(private val userService: UserService) {
             ApiResponse(
                 responseCode = "500",
                 description = "Внутренняя ошибка сервера",
-                content = [Content(schema = Schema(implementation = ErrorResponse::class))]
+                content = [Content(schema = Schema(implementation = InternalServerErrorResponse::class))]
             )
         ]
     )

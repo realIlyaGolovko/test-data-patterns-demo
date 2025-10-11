@@ -16,13 +16,13 @@ services:
       - conference-net
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U conf_user -d conference_db"]
+      test: [ "CMD-SHELL", "pg_isready -U conf_user -d conference_db" ]
       interval: 5s
       timeout: 5s
       retries: 10
 
   app:
-    build: ../dockerfile
+    build: .
     container_name: conference_app
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/conference_db

@@ -17,7 +17,9 @@ class UserService(private val userRepository: UserRepository) {
 
     @Transactional
     fun registerUser(request: UserRegistrationRequest): UserRegistrationResponse {
-        logger.info { "Попытка регистрации пользователя: login=${request.login}, email=${request.email}" }
+        logger.info {
+            "Попытка регистрации пользователя: login=${request.login}, email=${request.email}"
+        }
 
         validateUserUniqueness(request)
 

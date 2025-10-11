@@ -26,5 +26,5 @@ data class User(
     @Column(unique = true, nullable = false)
     @NotBlank(message = "Email cannot be blank")
     @Email(message = "Email should be valid")
-    val email: String
+    val email: String,
 )

@@ -20,5 +20,5 @@ data class UserRegistrationRequest(
     @Schema(description = "Email пользователя", example = "ivan.petrov@example.com", required = true)
     @field:NotBlank(message = "Email не может быть пустым")
     @field:Email(message = "Некорректный формат email")
-    val email: String
+    val email: String,
 )
