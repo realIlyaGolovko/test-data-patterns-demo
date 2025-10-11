@@ -5,7 +5,6 @@ import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
 
-
 data class UserRegistrationRequest(
     @Schema(description = "Уникальный логин пользователя", example = "ivan_petrov", required = true)
     @field:NotBlank(message = "Логин не может быть пустым")
@@ -21,4 +20,8 @@ data class UserRegistrationRequest(
     @field:NotBlank(message = "Email не может быть пустым")
     @field:Email(message = "Некорректный формат email")
     val email: String,
+
+    @Schema(description = "Номер телефона", example = "+7 (912) 345-67-89", required = true)
+    @field:NotBlank(message = "Телефон не может быть пустым")
+    val phone: String,
 )

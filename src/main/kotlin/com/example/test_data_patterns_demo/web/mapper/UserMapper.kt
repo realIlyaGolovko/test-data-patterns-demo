@@ -9,6 +9,7 @@ fun UserRegistrationRequest.toEntity(): User {
         login = this.login,
         password = this.password,
         email = this.email,
+        phone = this.phone
     )
 }
 
@@ -17,5 +18,6 @@ fun User.toResponse(): UserResponse {
         id = this.id!!,
         login = this.login,
         email = this.email,
+        phone = this.phone
     )
 }

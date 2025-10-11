@@ -18,7 +18,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -31,7 +32,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username().substring(3, 12),
             password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -44,7 +46,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.lorem().characters(50),
             password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -57,7 +60,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.lorem().characters(6),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -70,7 +74,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -83,13 +88,15 @@ class V1WithoutPatternsUserRegistrationTest {
         val firstUser = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
         userApi.registerUser(firstUser)
         val secondUser = UserRegistrationRequest(
             login = firstUser.login,
             password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(secondUser)
@@ -102,13 +109,15 @@ class V1WithoutPatternsUserRegistrationTest {
         val firstUser = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
         userApi.registerUser(firstUser)
         val secondUser = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(6, 12),
-            email = firstUser.email
+            email = firstUser.email,
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(secondUser)
@@ -117,11 +126,33 @@ class V1WithoutPatternsUserRegistrationTest {
     }
 
     @Test
+    fun `should prevent duplicate registration when user phone already exists`() {
+        val firstUser = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.internet().password(6, 12),
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
+        )
+        userApi.registerUser(firstUser)
+        val secondUser = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.internet().password(6, 12),
+            email = faker.internet().emailAddress(),
+            phone = firstUser.phone
+        )
+
+        val response = userApi.registerUser(secondUser)
+
+        response.shouldHaveRegistrationError("Пользователь с телефоном '${firstUser.phone}' уже существует")
+    }
+
+    @Test
     fun `should reject registration when email format is invalid`() {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(),
-            email = "not-an-email"
+            email = "not-an-email",
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -134,7 +165,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = "",
             password = faker.internet().password(),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -150,7 +182,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username().substring(0, 2),
             password = faker.internet().password(),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -163,7 +196,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = "  ",
             password = faker.internet().password(),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -179,7 +213,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = "",
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -194,7 +229,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = "123",
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -207,7 +243,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = null,
             password = faker.internet().password(),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -220,7 +257,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = null,
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -233,7 +271,22 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(),
-            email = null
+            email = null,
+            phone = faker.phoneNumber().phoneNumberNational()
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Некорректный запрос: отсутствуют или неверно указаны обязательные поля")
+    }
+
+    @Test
+    fun `should reject registration when phone is null`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.internet().password(),
+            email = faker.internet().emailAddress(),
+            phone = null
         )
 
         val response = userApi.registerUser(request)
@@ -246,7 +299,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = null,
             password = null,
-            email = null
+            email = null,
+            phone = null
         )
 
         val response = userApi.registerUser(request)
@@ -261,7 +315,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.lorem().characters(51),
             password = faker.internet().password(),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -274,7 +329,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(13, 14),
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -287,7 +343,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = "     ",
-            email = faker.internet().emailAddress()
+            email = faker.internet().emailAddress(),
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -296,11 +353,26 @@ class V1WithoutPatternsUserRegistrationTest {
     }
 
     @Test
+    fun `should reject registration when phone is empty`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.internet().password(),
+            email = faker.internet().emailAddress(),
+            phone = ""
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Телефон не может быть пустым")
+    }
+
+    @Test
     fun `should reject registration when email missing at symbol`() {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(),
-            email = "invalid-email.example.com"
+            email = "invalid-email.example.com",
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -313,7 +385,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
             password = faker.internet().password(),
-            email = "test@"
+            email = "test@",
+            phone = faker.phoneNumber().phoneNumberNational()
         )
 
         val response = userApi.registerUser(request)
@@ -326,7 +399,8 @@ class V1WithoutPatternsUserRegistrationTest {
         val request = UserRegistrationRequest(
             login = "",
             password = "123",
-            email = "invalid-email"
+            email = "invalid-email",
+            phone = ""
         )
 
         val response = userApi.registerUser(request)
@@ -335,7 +409,8 @@ class V1WithoutPatternsUserRegistrationTest {
             "Логин не может быть пустым",
             "Логин должен быть от 3 до 50 символов",
             "Пароль должен быть не менее 6 символов",
-            "Некорректный формат email"
+            "Некорректный формат email",
+            "Телефон не может быть пустым"
         )
     }
 }
