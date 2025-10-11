@@ -3,7 +3,6 @@ package com.example.test_data_patterns_demo.domain.model
 import jakarta.persistence.*
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
-import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
 import java.util.*
 
@@ -21,7 +20,7 @@ data class User(
 
     @Column(nullable = false)
     @NotBlank(message = "Password cannot be blank")
-    @Size(min = 6, max = 12, message = "Password must be between 3 and 12 characters")
+    @Size(min = 6, max = 12, message = "Password must be between 6 and 12 characters")
     val password: String,
 
     @Column(unique = true, nullable = false)
@@ -31,6 +30,5 @@ data class User(
 
     @Column(unique = true, nullable = false)
     @NotBlank(message = "Phone cannot be blank")
-    @Pattern(regexp = "^\\+7\\d{10}$", message = "Phone must be in format +7XXXXXXXXXX")
     val phone: String,
 )
