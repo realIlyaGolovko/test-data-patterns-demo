@@ -20,7 +20,7 @@ class UserController(private val userService: UserService) {
 
     @Operation(
         summary = "Регистрация нового пользователя",
-        description = "Создает нового пользователя в системе. Проверяет уникальность логина, email."
+        description = "Создает нового пользователя в системе. Проверяет уникальность логина, email и телефона."
     )
     @ApiResponses(
         value = [

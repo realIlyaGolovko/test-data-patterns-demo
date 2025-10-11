@@ -3,6 +3,7 @@ package com.example.test_data_patterns_demo.web.dto
 import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
 
 
@@ -21,4 +22,9 @@ data class UserRegistrationRequest(
     @field:NotBlank(message = "Email не может быть пустым")
     @field:Email(message = "Некорректный формат email")
     val email: String,
+
+    @Schema(description = "Номер телефона", example = "+79123456789", required = true)
+    @field:NotBlank(message = "Телефон не может быть пустым")
+    @field:Pattern(regexp = "^\\+7\\d{10}$", message = "Телефон должен быть в формате +7XXXXXXXXXX")
+    val phone: String,
 )

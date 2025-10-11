@@ -12,4 +12,7 @@ data class UserResponse(
 
     @Schema(description = "Email пользователя", example = "ivan.petrov@example.com")
     val email: String,
+
+    @Schema(description = "Номер телефона", example = "+79123456789")
+    val phone: String,
 )

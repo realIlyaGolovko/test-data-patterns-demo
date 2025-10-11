@@ -3,6 +3,7 @@ package com.example.test_data_patterns_demo.domain.model
 import jakarta.persistence.*
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
 import java.util.*
 
@@ -27,4 +28,9 @@ data class User(
     @NotBlank(message = "Email cannot be blank")
     @Email(message = "Email should be valid")
     val email: String,
+
+    @Column(unique = true, nullable = false)
+    @NotBlank(message = "Phone cannot be blank")
+    @Pattern(regexp = "^\\+7\\d{10}$", message = "Phone must be in format +7XXXXXXXXXX")
+    val phone: String,
 )

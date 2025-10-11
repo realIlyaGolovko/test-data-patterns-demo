@@ -8,4 +8,5 @@ interface UserRepository : JpaRepository<User, UUID> {
     fun existsByLogin(login: String): Boolean
     fun existsByEmail(email: String): Boolean
     fun findByLogin(login: String): Optional<User>
+    fun existsByPhone(phone: String): Boolean
 }

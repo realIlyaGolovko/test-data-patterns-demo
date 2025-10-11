@@ -18,7 +18,8 @@ class UserService(private val userRepository: UserRepository) {
     @Transactional
     fun registerUser(request: UserRegistrationRequest): UserRegistrationResponse {
         logger.info {
-            "Попытка регистрации пользователя: login=${request.login}, email=${request.email}"
+            "Попытка регистрации пользователя: login=${request.login}, email=${request.email}, " +
+                    "phone=${request.phone}"
         }
 
         validateUserUniqueness(request)
@@ -68,6 +69,10 @@ class UserService(private val userRepository: UserRepository) {
             userRepository.existsByEmail(request.email) -> {
                 logger.warn { "Попытка регистрации с существующим email: ${request.email}" }
                 throw UserAlreadyExistsException("Пользователь с email '${request.email}' уже существует")
+            }
+            userRepository.existsByPhone(request.phone) -> {
+                logger.warn { "Попытка регистрации с существующим телефоном: ${request.phone}" }
+                throw UserAlreadyExistsException("Пользователь с телефоном '${request.phone}' уже существует")
             }
         }
     }
