@@ -20,7 +20,7 @@ data class User(
 
     @Column(nullable = false)
     @NotBlank(message = "Password cannot be blank")
-    @Size(min = 6, message = "Password must be at least 6 characters")
+    @Size(min = 6, max = 12, message = "Password must be between 3 and 12 characters")
     val password: String,
 
     @Column(unique = true, nullable = false)

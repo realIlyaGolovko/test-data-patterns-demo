@@ -17,7 +17,7 @@ class V1WithoutPatternsUserRegistrationTest {
     fun `should successfully register user when provided valid credentials`() {
         val request = UserRegistrationRequest(
             login = faker.name().username(),
-            password = faker.internet().password(),
+            password = faker.internet().password(6, 12),
             email = faker.internet().emailAddress()
         )
 
@@ -29,8 +29,47 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should accept registration when login meets minimum length requirement`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username().substring(0, 3),
-            password = faker.internet().password(),
+            login = faker.name().username().substring(3, 12),
+            password = faker.internet().password(6, 12),
+            email = faker.internet().emailAddress()
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldBeSuccessfullyRegistered()
+    }
+
+    @Test
+    fun `should successfully register when login has maximum allowed length`() {
+        val request = UserRegistrationRequest(
+            login = faker.lorem().characters(50),
+            password = faker.internet().password(6, 12),
+            email = faker.internet().emailAddress()
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldBeSuccessfullyRegistered()
+    }
+
+    @Test
+    fun `should successfully register when password has minimum allowed length`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.lorem().characters(6),
+            email = faker.internet().emailAddress()
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldBeSuccessfullyRegistered()
+    }
+
+    @Test
+    fun `should successfully register when password has maximum allowed length`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.internet().password(6, 12),
             email = faker.internet().emailAddress()
         )
 
@@ -43,13 +82,13 @@ class V1WithoutPatternsUserRegistrationTest {
     fun `should prevent duplicate registration when user login already exists`() {
         val firstUser = UserRegistrationRequest(
             login = faker.name().username(),
-            password = faker.internet().password(),
+            password = faker.internet().password(6, 12),
             email = faker.internet().emailAddress()
         )
         userApi.registerUser(firstUser)
         val secondUser = UserRegistrationRequest(
             login = firstUser.login,
-            password = faker.internet().password(),
+            password = faker.internet().password(6, 12),
             email = faker.internet().emailAddress()
         )
 
@@ -62,13 +101,13 @@ class V1WithoutPatternsUserRegistrationTest {
     fun `should prevent duplicate registration when user email already exists`() {
         val firstUser = UserRegistrationRequest(
             login = faker.name().username(),
-            password = faker.internet().password(),
+            password = faker.internet().password(6, 12),
             email = faker.internet().emailAddress()
         )
         userApi.registerUser(firstUser)
         val secondUser = UserRegistrationRequest(
             login = faker.name().username(),
-            password = faker.internet().password(),
+            password = faker.internet().password(6, 12),
             email = firstUser.email
         )
 
@@ -160,6 +199,143 @@ class V1WithoutPatternsUserRegistrationTest {
 
         val response = userApi.registerUser(request)
 
-        response.shouldHaveRegistrationError("Пароль должен быть не менее 6 символов")
+        response.shouldHaveRegistrationError("Пароль должен быть не менее 6 и не более 12 символов")
+    }
+
+    @Test
+    fun `should reject registration when login is null`() {
+        val request = UserRegistrationRequest(
+            login = null,
+            password = faker.internet().password(),
+            email = faker.internet().emailAddress()
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Некорректный запрос: отсутствуют или неверно указаны обязательные поля")
+    }
+
+    @Test
+    fun `should reject registration when password is null`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = null,
+            email = faker.internet().emailAddress()
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Некорректный запрос: отсутствуют или неверно указаны обязательные поля")
+    }
+
+    @Test
+    fun `should reject registration when email is null`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.internet().password(),
+            email = null
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Некорректный запрос: отсутствуют или неверно указаны обязательные поля")
+    }
+
+    @Test
+    fun `should reject registration when all required fields are null`() {
+        val request = UserRegistrationRequest(
+            login = null,
+            password = null,
+            email = null
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError(
+            "Некорректный запрос: отсутствуют или неверно указаны обязательные поля"
+        )
+    }
+
+    @Test
+    fun `should reject registration when login exceeds maximum length`() {
+        val request = UserRegistrationRequest(
+            login = faker.lorem().characters(51),
+            password = faker.internet().password(),
+            email = faker.internet().emailAddress()
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Логин должен быть от 3 до 50 символов")
+    }
+
+    @Test
+    fun `should reject registration when password exceeds maximum length`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.internet().password(13, 14),
+            email = faker.internet().emailAddress()
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Пароль должен быть не менее 6 и не более 12 символов")
+    }
+
+    @Test
+    fun `should reject registration when password contains only whitespace`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = "     ",
+            email = faker.internet().emailAddress()
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Пароль не может быть пустым", "Пароль должен быть не менее 6 символов")
+    }
+
+    @Test
+    fun `should reject registration when email missing at symbol`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.internet().password(),
+            email = "invalid-email.example.com"
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Некорректный формат email")
+    }
+
+    @Test
+    fun `should reject registration when email missing domain part`() {
+        val request = UserRegistrationRequest(
+            login = faker.name().username(),
+            password = faker.internet().password(),
+            email = "test@"
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Некорректный формат email")
+    }
+
+    @Test
+    fun `should reject registration with multiple validation errors`() {
+        val request = UserRegistrationRequest(
+            login = "",
+            password = "123",
+            email = "invalid-email"
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError(
+            "Логин не может быть пустым",
+            "Логин должен быть от 3 до 50 символов",
+            "Пароль должен быть не менее 6 символов",
+            "Некорректный формат email"
+        )
     }
 }

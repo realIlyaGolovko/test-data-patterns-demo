@@ -12,9 +12,9 @@ data class UserRegistrationRequest(
     @field:Size(min = 3, max = 50, message = "Логин должен быть от 3 до 50 символов")
     val login: String,
 
-    @Schema(description = "Пароль пользователя", example = "Pass123", required = true, minLength = 6)
+    @Schema(description = "Пароль пользователя", example = "Pass123", required = true, minLength = 6, maxLength = 12)
     @field:NotBlank(message = "Пароль не может быть пустым")
-    @field:Size(min = 6, message = "Пароль должен быть не менее 6 символов")
+    @field:Size(min = 6, max = 12, message = "Пароль должен быть не менее 6 и не более 12 символов")
     val password: String,
 
     @Schema(description = "Email пользователя", example = "ivan.petrov@example.com", required = true)
