@@ -40,7 +40,7 @@ class HttpClient(baseUrl: String) {
 
     private val userApi: UserApi = retrofit.create(UserApi::class.java)
 
-    @Step("Регистрация пользователя {request.login}")
+    @Step("Регистрация пользователя")
     fun registerUser(request: UserRegistrationRequest): Response<ResponseBody> {
         return userApi.registerUser(request).execute()
     }
