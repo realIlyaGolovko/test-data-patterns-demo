@@ -18,15 +18,15 @@ class UserService(private val userRepository: UserRepository) {
     @Transactional
     fun registerUser(request: UserRegistrationRequest): UserRegistrationResponse {
         logger.info {
-            "Попытка регистрации пользователя: login=${request.login}, email=${request.email}, " +
-                    "phone=${request.phone}"
+            "Попытка регистрации пользователя: login=${request.account.login}, email=${request.personalData.email}, " +
+                    "phone=${request.personalData.phone}"
         }
 
         validateUserUniqueness(request)
 
         val savedUser = userRepository.save(request.toEntity())
 
-        logger.info { "Пользователь успешно зарегистрирован: id=${savedUser.id}, login=${savedUser.login}" }
+        logger.info { "Пользователь успешно зарегистрирован: id=${savedUser.id}, login=${savedUser.account.login}" }
 
         return UserRegistrationResponse(
             userId = savedUser.id!!,
@@ -38,13 +38,13 @@ class UserService(private val userRepository: UserRepository) {
     fun getUserByLogin(login: String): UserResponse {
         logger.debug { "Поиск пользователя по логину: $login" }
 
-        val user = userRepository.findByLogin(login)
+        val user = userRepository.findByAccountLogin(login)
             .orElseThrow {
                 logger.warn { "Пользователь не найден: $login" }
                 UserNotFoundException("Пользователь с логином '$login' не найден")
             }
 
-        logger.debug { "Пользователь найден: id=${user.id}, login=${user.login}" }
+        logger.debug { "Пользователь найден: id=${user.id}, login=${user.account.login}" }
 
         return user.toResponse()
     }
@@ -62,17 +62,17 @@ class UserService(private val userRepository: UserRepository) {
 
     private fun validateUserUniqueness(request: UserRegistrationRequest) {
         when {
-            userRepository.existsByLogin(request.login) -> {
-                logger.warn { "Попытка регистрации с существующим логином: ${request.login}" }
-                throw UserAlreadyExistsException("Пользователь с логином '${request.login}' уже существует")
+            userRepository.existsByAccountLogin(request.account.login) -> {
+                logger.warn { "Попытка регистрации с существующим логином: ${request.account.login}" }
+                throw UserAlreadyExistsException("Пользователь с логином '${request.account.login}' уже существует")
             }
-            userRepository.existsByEmail(request.email) -> {
-                logger.warn { "Попытка регистрации с существующим email: ${request.email}" }
-                throw UserAlreadyExistsException("Пользователь с email '${request.email}' уже существует")
+            userRepository.existsByPersonalDataEmail(request.personalData.email) -> {
+                logger.warn { "Попытка регистрации с существующим email: ${request.personalData.email}" }
+                throw UserAlreadyExistsException("Пользователь с email '${request.personalData.email}' уже существует")
             }
-            userRepository.existsByPhone(request.phone) -> {
-                logger.warn { "Попытка регистрации с существующим телефоном: ${request.phone}" }
-                throw UserAlreadyExistsException("Пользователь с телефоном '${request.phone}' уже существует")
+            userRepository.existsByPersonalDataPhone(request.personalData.phone) -> {
+                logger.warn { "Попытка регистрации с существующим телефоном: ${request.personalData.phone}" }
+                throw UserAlreadyExistsException("Пользователь с телефоном '${request.personalData.phone}' уже существует")
             }
         }
     }
