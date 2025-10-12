@@ -16,10 +16,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should successfully register user when provided valid credentials`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -30,10 +45,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should accept registration when login meets minimum length requirement`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username().substring(3, 12),
-            password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username().substring(0, 3),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -44,10 +74,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should successfully register when login has maximum allowed length`() {
         val request = UserRegistrationRequest(
-            login = faker.lorem().characters(50),
-            password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.lorem().characters(50),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -58,10 +103,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should successfully register when password has minimum allowed length`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.lorem().characters(6),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.lorem().characters(6)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -72,10 +132,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should successfully register when password has maximum allowed length`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.lorem().characters(12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -86,73 +161,181 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should prevent duplicate registration when user login already exists`() {
         val firstUser = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
         userApi.registerUser(firstUser)
         val secondUser = UserRegistrationRequest(
-            login = firstUser.login,
-            password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = firstUser.account!!.login,
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(secondUser)
 
-        response.shouldHaveRegistrationError("Пользователь с логином '${firstUser.login}' уже существует")
+        response.shouldHaveRegistrationError("Пользователь с логином '${firstUser.account!!.login}' уже существует")
     }
 
     @Test
     fun `should prevent duplicate registration when user email already exists`() {
         val firstUser = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
         userApi.registerUser(firstUser)
         val secondUser = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(6, 12),
-            email = firstUser.email,
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = firstUser.personalData!!.email,
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(secondUser)
 
-        response.shouldHaveRegistrationError("Пользователь с email '${firstUser.email}' уже существует")
+        response.shouldHaveRegistrationError("Пользователь с email '${firstUser.personalData!!.email}' уже существует")
     }
 
     @Test
     fun `should prevent duplicate registration when user phone already exists`() {
         val firstUser = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
         userApi.registerUser(firstUser)
         val secondUser = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(6, 12),
-            email = faker.internet().emailAddress(),
-            phone = firstUser.phone
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = firstUser.personalData!!.phone,
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(secondUser)
 
-        response.shouldHaveRegistrationError("Пользователь с телефоном '${firstUser.phone}' уже существует")
+        response.shouldHaveRegistrationError(
+            "Пользователь с телефоном '" +
+                    "${firstUser.personalData!!.phone}' уже существует"
+        )
     }
 
     @Test
     fun `should reject registration when email format is invalid`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(),
-            email = "not-an-email",
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = "not-an-email",
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -163,10 +346,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when login is empty`() {
         val request = UserRegistrationRequest(
-            login = "",
-            password = faker.internet().password(),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = "",
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -180,10 +378,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when login is too short`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username().substring(0, 2),
-            password = faker.internet().password(),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = "ab",
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -194,10 +407,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when login contains only whitespace`() {
         val request = UserRegistrationRequest(
-            login = "  ",
-            password = faker.internet().password(),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = "  ",
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -211,10 +439,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when password is empty`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = "",
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = ""
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -227,10 +470,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when password is too short`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = "123",
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = "123"
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -239,12 +497,24 @@ class V1WithoutPatternsUserRegistrationTest {
     }
 
     @Test
-    fun `should reject registration when login is null`() {
+    fun `should reject registration when account is null`() {
         val request = UserRegistrationRequest(
-            login = null,
-            password = faker.internet().password(),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = null,
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -253,12 +523,19 @@ class V1WithoutPatternsUserRegistrationTest {
     }
 
     @Test
-    fun `should reject registration when password is null`() {
+    fun `should reject registration when personalData is null`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = null,
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = null,
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -267,12 +544,22 @@ class V1WithoutPatternsUserRegistrationTest {
     }
 
     @Test
-    fun `should reject registration when email is null`() {
+    fun `should reject registration when organizationData is null`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(),
-            email = null,
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = null
         )
 
         val response = userApi.registerUser(request)
@@ -281,12 +568,114 @@ class V1WithoutPatternsUserRegistrationTest {
     }
 
     @Test
-    fun `should reject registration when phone is null`() {
+    fun `should reject registration when account login is null`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(),
-            email = faker.internet().emailAddress(),
-            phone = null
+            account = UserRegistrationRequest.AccountRequest(
+                login = null,
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Некорректный запрос: отсутствуют или неверно указаны обязательные поля")
+    }
+
+    @Test
+    fun `should reject registration when account password is null`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = null
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Некорректный запрос: отсутствуют или неверно указаны обязательные поля")
+    }
+
+    @Test
+    fun `should reject registration when personalData email is null`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = null,
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Некорректный запрос: отсутствуют или неверно указаны обязательные поля")
+    }
+
+    @Test
+    fun `should reject registration when personalData phone is null`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = null,
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -297,26 +686,44 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when all required fields are null`() {
         val request = UserRegistrationRequest(
-            login = null,
-            password = null,
-            email = null,
-            phone = null
+            account = UserRegistrationRequest.AccountRequest(null, null),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                null,
+                null, null, null, null, null, null
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                null,
+                null, null, null
+            )
         )
 
         val response = userApi.registerUser(request)
 
-        response.shouldHaveRegistrationError(
-            "Некорректный запрос: отсутствуют или неверно указаны обязательные поля"
-        )
+        response.shouldHaveRegistrationError("Некорректный запрос: отсутствуют или неверно указаны обязательные поля")
     }
 
     @Test
     fun `should reject registration when login exceeds maximum length`() {
         val request = UserRegistrationRequest(
-            login = faker.lorem().characters(51),
-            password = faker.internet().password(),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.lorem().characters(51),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -327,10 +734,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when password exceeds maximum length`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(13, 14),
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.lorem().characters(13)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -341,10 +763,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when password contains only whitespace`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = "     ",
-            email = faker.internet().emailAddress(),
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = "     "
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -355,10 +792,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when phone is empty`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(),
-            email = faker.internet().emailAddress(),
-            phone = ""
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = "",
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -369,10 +821,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when email missing at symbol`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(),
-            email = "invalid-email.example.com",
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = "invalid-email.example.com",
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -383,10 +850,25 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration when email missing domain part`() {
         val request = UserRegistrationRequest(
-            login = faker.name().username(),
-            password = faker.internet().password(),
-            email = "test@",
-            phone = faker.phoneNumber().phoneNumberNational()
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = "test@",
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
         )
 
         val response = userApi.registerUser(request)
@@ -397,20 +879,350 @@ class V1WithoutPatternsUserRegistrationTest {
     @Test
     fun `should reject registration with multiple validation errors`() {
         val request = UserRegistrationRequest(
-            login = "",
-            password = "123",
-            email = "invalid-email",
-            phone = ""
+            account = UserRegistrationRequest.AccountRequest("", "123"),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                "", "", null,
+                "invalid-email", "", "", ""
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                "", "",
+                null, ""
+            )
         )
 
         val response = userApi.registerUser(request)
 
         response.shouldHaveRegistrationError(
-            "Логин не может быть пустым",
+            "Телефон не может быть пустым",
+            "Город не может быть пустым",
             "Логин должен быть от 3 до 50 символов",
-            "Пароль должен быть не менее 6 символов",
-            "Некорректный формат email",
-            "Телефон не может быть пустым"
+            "Должность не может быть пустой",
+            "Логин не может быть пустым",
+            "Название компании не может быть пустым",
+            "Имя не может быть пустым",
+            "Пароль должен быть не менее 6 и не более 12 символов",
+            "Организация не может быть пустой",
+            "Страна не может быть пустой",
+            "Фамилия не может быть пустой", "Некорректный формат email"
         )
+    }
+
+    @Test
+    fun `should reject registration when last name is empty`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = "",
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Фамилия не может быть пустой")
+    }
+
+    @Test
+    fun `should reject registration when first name is empty`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = "",
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Имя не может быть пустым")
+    }
+
+    @Test
+    fun `should reject registration when country is empty`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = "",
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Страна не может быть пустой")
+    }
+
+    @Test
+    fun `should reject registration when city is empty`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = ""
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Город не может быть пустым")
+    }
+
+    @Test
+    fun `should reject registration when organization is empty`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = "",
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Организация не может быть пустой")
+    }
+
+    @Test
+    fun `should reject registration when company name is empty`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = "",
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Название компании не может быть пустым")
+    }
+
+    @Test
+    fun `should reject registration when position is empty`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = ""
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldHaveRegistrationError("Должность не может быть пустой")
+    }
+
+    @Test
+    fun `should successfully register when middle name is null`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldBeSuccessfullyRegistered()
+    }
+
+    @Test
+    fun `should successfully register when badge company name is null`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldBeSuccessfullyRegistered()
+    }
+
+    @Test
+    fun `should successfully register when middle name is provided`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = faker.name().firstName(),
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = null,
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldBeSuccessfullyRegistered()
+    }
+
+    @Test
+    fun `should successfully register when badge company name is provided`() {
+        val request = UserRegistrationRequest(
+            account = UserRegistrationRequest.AccountRequest(
+                login = faker.name().username(),
+                password = faker.internet().password(6, 12)
+            ),
+            personalData = UserRegistrationRequest.PersonalDataRequest(
+                lastName = faker.name().lastName(),
+                firstName = faker.name().firstName(),
+                middleName = null,
+                email = faker.internet().emailAddress(),
+                phone = faker.phoneNumber().phoneNumberNational(),
+                country = faker.address().country(),
+                city = faker.address().city()
+            ),
+            organizationData = UserRegistrationRequest.OrganizationDataRequest(
+                organization = faker.company().name(),
+                companyName = faker.company().name(),
+                badgeCompanyName = faker.company().name(),
+                position = faker.job().position()
+            )
+        )
+
+        val response = userApi.registerUser(request)
+
+        response.shouldBeSuccessfullyRegistered()
     }
 }
