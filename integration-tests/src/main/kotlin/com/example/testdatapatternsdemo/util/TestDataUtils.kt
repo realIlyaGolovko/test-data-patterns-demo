@@ -8,14 +8,27 @@ object TestDataUtils {
 
     fun randomLogin(): String = faker.name().username()
 
-    fun randomPassword(): String = faker.internet().password(
-        8, 16,
-        true, true, true
-    )
+    fun randomPassword(): String = faker.internet().password(6, 12)
+
+    fun randomPassword(length: Int): String = faker.lorem().characters(length)
 
     fun randomEmail(): String = faker.internet().emailAddress()
 
-    fun randomFullName(): String = faker.name().fullName()
+    fun randomPhone(): String = faker.phoneNumber().phoneNumberNational()
 
-    fun randomPhone(): String = faker.phoneNumber().phoneNumber()
+    fun randomLastName(): String = faker.name().lastName()
+
+    fun randomFirstName(): String = faker.name().firstName()
+
+    fun randomMiddleName(): String = faker.name().firstName()
+
+    fun randomCountry(): String = faker.address().country()
+
+    fun randomCity(): String = faker.address().city()
+
+    fun randomOrganization(): String = faker.company().name()
+
+    fun randomPosition(): String = faker.job().position()
+
+    fun randomString(length: Int): String = faker.lorem().characters(length)
 }

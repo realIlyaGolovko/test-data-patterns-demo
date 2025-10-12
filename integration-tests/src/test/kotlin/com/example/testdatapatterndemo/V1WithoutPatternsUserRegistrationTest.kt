@@ -23,7 +23,7 @@ class V1WithoutPatternsUserRegistrationTest {
             personalData = UserRegistrationRequest.PersonalDataRequest(
                 lastName = faker.name().lastName(),
                 firstName = faker.name().firstName(),
-                middleName = null,
+                middleName = faker.name().name(),
                 email = faker.internet().emailAddress(),
                 phone = faker.phoneNumber().phoneNumberNational(),
                 country = faker.address().country(),
@@ -32,7 +32,7 @@ class V1WithoutPatternsUserRegistrationTest {
             organizationData = UserRegistrationRequest.OrganizationDataRequest(
                 organization = faker.company().name(),
                 companyName = faker.company().name(),
-                badgeCompanyName = null,
+                badgeCompanyName = faker.company().name(),
                 position = faker.job().position()
             )
         )
